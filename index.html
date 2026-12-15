@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espaço-Naves 2D</title>
+
+  <!-- Folhas de estilo -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/interface.css">
+
+  <!-- P5.js -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script> -->
+  <script src="./thirdparty_js/p5.js/1.9.4/p5.min.js"></script>
+
+  <!-- Classes do jogo -->
+  <script src="./main_js/Bala.js"></script>
+  <script src="./main_js/Nave.js"></script>
+  <script src="Inimigo.js"></script>
+  <script src="Boss.js"></script>
+  <script src="Fases.js"></script>
+  <script src="Interface.js"></script>
+  <script src="main.js"></script>
+</head>
+<body>
+  <div id="container-jogo">
+    <!-- O Canvas do P5.js será inserido aqui -->
+
+    <!-- Tela Inicial -->
+    <div id="tela-inicial" class="overlay">
+      <h1 class="titulo-jogo">ESPAÇO-NAVES</h1>
+      <p class="subtitulo-jogo">Controles: WASD / Setas para mover • Espaço para atirar • Q / E para Super-Armas</p>
+
+      <div class="menu-botoes">
+        <button id="btn-iniciar" class="btn-menu primario">Iniciar Jogo</button>
+        <button id="btn-dificuldade" class="btn-menu">Dificuldade</button>
+        <button id="btn-opcoes" class="btn-menu">Opções</button>
+      </div>
+    </div>
+
+    <!-- Painel de Opções -->
+    <div id="painel-opcoes" class="overlay oculto">
+      <h2>Opções</h2>
+      <div class="opcoes-lista">
+        <label class="opcao-item">
+          <input type="checkbox" id="chk-hitbox" checked>
+          <span>Exibir Hitboxes (quadrados)</span>
+        </label>
+        <label class="opcao-item">
+          <input type="checkbox" id="chk-brilho" checked>
+          <span>Efeitos Visuais / Brilho (Prioridade Visual)</span>
+        </label>
+      </div>
+      <button id="btn-voltar-opcoes" class="btn-menu">Voltar</button>
+    </div>
+
+    <!-- Tela de Fim de Jogo -->
+    <div id="tela-gameover" class="overlay oculto">
+      <h2 id="titulo-gameover">FIM DE JOGO</h2>
+      <p id="resumo-gameover"></p>
+      <button id="btn-reiniciar" class="btn-menu primario">Jogar Novamente</button>
+    </div>
+  </div>
+
+</body>
+</html>
