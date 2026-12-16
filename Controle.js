@@ -1,4 +1,3 @@
-// Classe para definir controles. Não configurável em tela, por enquanto.
 class Controle {
   constructor() {
     this.teclas = {
@@ -127,7 +126,6 @@ class Controle {
   }
 }
 
-// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Controle;
 }

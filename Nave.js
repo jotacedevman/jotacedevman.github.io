@@ -1,4 +1,3 @@
-// Classe do personagem principal (a nave). Derivada da classe base Entidade
 class Nave extends Entidade {
   #energia;
 
@@ -171,7 +170,6 @@ class Nave extends Entidade {
   }
 }
 
-// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Nave;
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PolyShips!</title>
+  <title>PoLySHIPS</title>
 
   <!-- Folhas de estilo -->
   <link rel="stylesheet" href="css/style.css">
@@ -15,11 +15,11 @@
 </head>
 <body>
   <div id="container-jogo">
-    <!-- O Canvas do P5.js será inserido aqui -->
+    <!-- O Canvas do P5.js será inserido aqui (80% da tela disponível) -->
 
     <!-- Tela Inicial -->
     <div id="tela-inicial" class="overlay">
-      <h1 class="titulo-jogo">PoLySHIPs!</h1>
+      <h1 class="titulo-jogo">PoLySHIPS!</h1>
       <p class="subtitulo-jogo">
         Controles: WASD / Setas para mover • Espaço / Z / Clique para atirar • Q / E para Super-Armas • Esc / P para pausar<br>
         Colete Power-Ups: Verde (+Vida) e Dourado (Poder Especial) • Cuidado com Inimigos Especiais blindados!
@@ -48,12 +48,11 @@
     <div id="painel-opcoes" class="overlay oculto">
       <h2>Opções</h2>
       <div class="opcoes-lista">
-    <!-- Removendo opção de debug para colisão -->
-        <!-- 
+        <!-- <label class="opcao-item"><input type="checkbox" id="chk-hitbox"><span>Exibir Hitboxes (quadrados)</span></label> -->
         <label class="opcao-item">
-          <input type="checkbox" id="chk-hitbox">
-          <span>Exibir Hitboxes (quadrados)</span>
-        </label> -->
+          <input type="checkbox" id="chk-hitbox" disabled>
+          <span>Debug (desativado)</span>
+        </label>
         <label class="opcao-item">
           <input type="checkbox" id="chk-brilho">
           <span>Efeitos Visuais / Brilho</span>
@@ -91,16 +90,16 @@
   </div>
 
   <!-- Classes do jogo -->
-  <script src="./libs_main/Entidade.js"></script>
-  <script src="./libs_main/PowerUp.js"></script>
-  <script src="./libs_main/Soms.js"></script>
-  <script src="./libs_main/Controle.js"></script>
-  <script src="./libs_main/Bala.js"></script>
-  <script src="./libs_main/Nave.js"></script>
-  <script src="./libs_main/Inimigo.js"></script>
-  <script src="./libs_main/Boss.js"></script>
-  <script src="./libs_main/Fases.js"></script>
-  <script src="./libs_main/Interface.js"></script>
+  <script src="Entidade.js"></script>
+  <script src="PowerUp.js"></script>
+  <script src="Soms.js"></script>
+  <script src="Controle.js"></script>
+  <script src="Bala.js"></script>
+  <script src="Nave.js"></script>
+  <script src="Inimigo.js"></script>
+  <script src="Boss.js"></script>
+  <script src="Fases.js"></script>
+  <script src="Interface.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

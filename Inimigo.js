@@ -1,4 +1,3 @@
-// Classe para geração (spawn) de inimigos. Derivada da classe base Entidade
 class Inimigo extends Entidade {
   #danoColisao;
 
@@ -182,7 +181,6 @@ class InimigoEspecial extends Inimigo {
   }
 }
 
-// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   Inimigo.InimigoEspecial = InimigoEspecial;
   module.exports = Inimigo;

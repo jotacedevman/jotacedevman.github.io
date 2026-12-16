@@ -1,5 +1,3 @@
-// Classe base criada para movimentação de personagens, projéteis, chefes e outros
-// Esta classe também defini funções para colisão e limites da tela
 class Entidade {
   #vida;
 
@@ -95,7 +93,6 @@ class Entidade {
   }
 }
 
-// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Entidade;
 }

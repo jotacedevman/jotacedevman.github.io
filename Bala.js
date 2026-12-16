@@ -1,4 +1,3 @@
-// Classe de projéteis para balas derivada da classe base Entidade
 class Bala extends Entidade {
   constructor(x, y, vx, vy, dano = 1, origem = "jogador", cor = "#ffffff", raio = 5) {
     super(x, y, raio * 2, cor, vx, vy, 1);
@@ -14,7 +13,6 @@ class Bala extends Entidade {
     }
   }
 
-  // Render
   desenhar(usarBrilho = true, mostrarHitbox = false) {
     push();
     noStroke();
@@ -36,7 +34,6 @@ class Bala extends Entidade {
   }
 }
 
-// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Bala;
 }
