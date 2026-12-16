@@ -1,3 +1,4 @@
+// Classe base criada geração de fases e cenários
 class Fases {
   #pontuacao;
 
@@ -365,6 +366,7 @@ class Fases {
   }
 }
 
+// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Fases;
 }

@@ -38,8 +38,7 @@ class Soms {
     if (this.carregado) return;
     this.carregado = true;
 
-    // Em file://, loadSound do p5.sound dispara alert() e falha por CORS;
-    // usamos HTML5 Audio nativo como fallback para que os .ogg da pasta sons/ toquem normalmente.
+    // usamos "HTML5 Audio nativo" como fallback para que os ".ogg" da pasta "sons" toquem normalmente.
     if (this.ehProtocoloFile() || typeof loadSound !== "function") {
       this.carregarAudioNativo();
       return;
@@ -277,6 +276,7 @@ class Soms {
   }
 }
 
+// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Soms;
 }

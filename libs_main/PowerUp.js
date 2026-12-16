@@ -1,3 +1,4 @@
+// Classe para as armas especiais de atualização da nave (Power-Up upgrades). Derivada da classe base Entidade
 class PowerUp extends Entidade {
   #tipo;
 
@@ -111,6 +112,7 @@ class PowerUp extends Entidade {
   }
 }
 
+// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = PowerUp;
 }

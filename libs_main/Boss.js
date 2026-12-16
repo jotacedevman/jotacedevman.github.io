@@ -1,3 +1,4 @@
+// Classe para criar os chefe. Derivada da classe base Entidade
 class Boss extends Entidade {
   #fase;
 
@@ -142,6 +143,7 @@ class Boss extends Entidade {
   }
 }
 
+// Adicionado para exportação como módulo
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Boss;
 }

@@ -102,14 +102,14 @@ function draw() {
     return;
   }
 
-  // Atualizações
+  // Atualizações de tela e variáveis
   nave.atualizar(balas, controle, soms, opcoes.tiroAutomatico);
   fases.atualizar(nave, balas, soms);
 
   // Renderização
   renderizarCena();
 
-  // Verificação de derrota
+  // Verificar de derrota
   if (nave.vida <= 0) {
     estadoJogo = "GAMEOVER";
     soms.pararTrilha();
@@ -117,6 +117,7 @@ function draw() {
   }
 }
 
+// Desenho (Render) de tela
 function renderizarCena() {
   for (const bala of balas) {
     bala.desenhar(opcoes.usarBrilho, opcoes.mostrarHitbox);
@@ -126,6 +127,7 @@ function renderizarCena() {
   fases.desenharHUD(nave);
 }
 
+// Ajuste do canvas e limites da janela
 function windowResized() {
   resizeCanvas(floor(windowWidth * 0.8), floor(windowHeight * 0.8));
   if (fases) {

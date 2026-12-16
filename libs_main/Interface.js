@@ -1,3 +1,4 @@
+// Classe agregadora para botão da tela, cliques, chamadas de função, entre outros
 class Interface {
   constructor(callbacks) {
     this.telaInicial = document.getElementById("tela-inicial");
