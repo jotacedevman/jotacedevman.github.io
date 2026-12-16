@@ -9,33 +9,39 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/interface.css">
 
-  <!-- P5.js -->
-  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script> -->
-  <script src="./thirdparty_js/p5.js/1.9.4/p5.min.js"></script>
-
-  <!-- Classes do jogo -->
-  <script src="./main_js/Bala.js"></script>
-  <script src="./main_js/Nave.js"></script>
-  <script src="Inimigo.js"></script>
-  <script src="Boss.js"></script>
-  <script src="Fases.js"></script>
-  <script src="Interface.js"></script>
-  <script src="main.js"></script>
+  <!-- P5.js e p5.sound (únicas bibliotecas externas) -->
+  <script src="./libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="./libs/p5.js/1.9.4/addons/p5.sound.min.js"></script>
 </head>
 <body>
   <div id="container-jogo">
-    <!-- O Canvas do P5.js será inserido aqui -->
+    <!-- O Canvas do P5.js será inserido aqui (80% da tela disponível) -->
 
     <!-- Tela Inicial -->
     <div id="tela-inicial" class="overlay">
       <h1 class="titulo-jogo">ESPAÇO-NAVES</h1>
-      <p class="subtitulo-jogo">Controles: WASD / Setas para mover • Espaço para atirar • Q / E para Super-Armas</p>
+      <p class="subtitulo-jogo">
+        Controles: WASD / Setas para mover • Espaço / Z / Clique para atirar • Q / E para Super-Armas • Esc / P para pausar<br>
+        Colete Power-Ups: Verde (+Vida) e Dourado (Poder Especial) • Cuidado com Inimigos Especiais blindados!
+      </p>
 
       <div class="menu-botoes">
-        <button id="btn-iniciar" class="btn-menu primario">Iniciar Jogo</button>
-        <button id="btn-dificuldade" class="btn-menu">Dificuldade</button>
-        <button id="btn-opcoes" class="btn-menu">Opções</button>
+        <button id="btn-iniciar" class="btn-menu primario" type="button">Iniciar Jogo</button>
+        <button id="btn-dificuldade" class="btn-menu" type="button">Dificuldade</button>
+        <button id="btn-opcoes" class="btn-menu" type="button">Opções</button>
       </div>
+    </div>
+
+    <!-- Painel de Dificuldade -->
+    <div id="painel-dificuldade" class="overlay oculto">
+      <h2>Dificuldade</h2>
+      <div class="opcoes-lista">
+        <label class="opcao-coluna" for="input-inimigos">
+          <span>Inimigos iniciais antes do Chefe: <strong id="valor-inimigos">100</strong></span>
+          <input type="range" id="input-inimigos" min="10" max="200" step="10" value="100">
+        </label>
+      </div>
+      <button id="btn-voltar-dificuldade" class="btn-menu" type="button">Voltar</button>
     </div>
 
     <!-- Painel de Opções -->
@@ -43,24 +49,56 @@
       <h2>Opções</h2>
       <div class="opcoes-lista">
         <label class="opcao-item">
-          <input type="checkbox" id="chk-hitbox" checked>
+          <input type="checkbox" id="chk-hitbox">
           <span>Exibir Hitboxes (quadrados)</span>
         </label>
         <label class="opcao-item">
-          <input type="checkbox" id="chk-brilho" checked>
-          <span>Efeitos Visuais / Brilho (Prioridade Visual)</span>
+          <input type="checkbox" id="chk-brilho">
+          <span>Efeitos Visuais / Brilho</span>
+        </label>
+        <label class="opcao-item">
+          <input type="checkbox" id="chk-som" checked>
+          <span>Ativar Sons (p5.sound)</span>
+        </label>
+        <label class="opcao-coluna" for="input-volume">
+          <span>Volume do Áudio: <strong id="valor-volume">30%</strong></span>
+          <input type="range" id="input-volume" min="0" max="100" step="5" value="30">
         </label>
       </div>
-      <button id="btn-voltar-opcoes" class="btn-menu">Voltar</button>
+      <button id="btn-voltar-opcoes" class="btn-menu" type="button">Voltar</button>
+    </div>
+
+    <!-- Tela de Pausa -->
+    <div id="tela-pausa" class="overlay oculto">
+      <h2>JOGO PAUSADO</h2>
+      <div class="menu-botoes">
+        <button id="btn-retomar" class="btn-menu primario" type="button">Retomar</button>
+        <button id="btn-menu-pausa" class="btn-menu" type="button">Tela Inicial</button>
+      </div>
     </div>
 
     <!-- Tela de Fim de Jogo -->
     <div id="tela-gameover" class="overlay oculto">
       <h2 id="titulo-gameover">FIM DE JOGO</h2>
       <p id="resumo-gameover"></p>
-      <button id="btn-reiniciar" class="btn-menu primario">Jogar Novamente</button>
+      <div class="menu-botoes">
+        <button id="btn-reiniciar" class="btn-menu primario" type="button">Jogar Novamente</button>
+        <button id="btn-menu-gameover" class="btn-menu" type="button">Tela Inicial</button>
+      </div>
     </div>
   </div>
 
+  <!-- Classes do jogo (Entidade primeiro para herança) -->
+  <script src="Entidade.js"></script>
+  <script src="PowerUp.js"></script>
+  <script src="Soms.js"></script>
+  <script src="Controle.js"></script>
+  <script src="Bala.js"></script>
+  <script src="Nave.js"></script>
+  <script src="Inimigo.js"></script>
+  <script src="Boss.js"></script>
+  <script src="Fases.js"></script>
+  <script src="Interface.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
