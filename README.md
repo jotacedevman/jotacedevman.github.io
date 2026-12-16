@@ -1,6 +1,6 @@
-# 🚀 SpaceShipJS
+# 🚀 PolyShipJS
 
-> Um game simples em Javascript/P5.js de espaço-naves no estilo de Shoot 'em up.
+> Um game simples em Javascript/P5.js de espaço-naves.
 
 ![License](https://img.shields.io/badge/License-CC0-green)
 
@@ -24,16 +24,18 @@ Um game simples de naves feito para explorar as capacidades da linguagem Javascr
 
 ## ✨ Funcionalidades
 
-- [x] Nave que atira nos inimigos
-- [ ] Chefe com IA primitiva após destruir certo número de inimigos no final da fases *(em breve)*
-- [x] Armamentos aprimorados
+- [x] Nave que atira nos inimigos com armas especiais (special guns) com barra de carregamento
+- [x] Chefe com IA primitiva após destruir certo número de inimigos no final da fases
+- [x] Armamentos aprimorados (power-ups)
+- [x] Ajuste de dificuldades (quantidade de inimigos ajustáveis)
+- [x] Ajuste de brilho
 - [ ] Mais fases, novos chefes e cenários *(planejado)*
 
 ---
 
 ## ⚙️ Pré-requisitos e Instalação
 
-Basta ter um browser e estar conectado à Internet ou baixar a lib P5.js e executar localmente.
+Basta baixar e executar localmente.
 
 ---
 
@@ -49,4 +51,4 @@ Este projeto está sob a licença **Creative Commons Zero v1.0 Universal**. Cons
 
 ---
 
-Feito por **[JC](https://github.com/jotacedevman/jotacedevman)** 👋
+Feito por **[JC](https://github.com/jotacedevman/jotacedevman)** como projeto de jogo Shoot'em Up de naves simples. 👋
